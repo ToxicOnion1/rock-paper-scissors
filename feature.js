@@ -1,3 +1,5 @@
+const buttons = document.querySelectorAll("button");
+
 function getComputerChoice() {
     let choice = Math.floor(Math.random() * 3);
     if (choice === 0) {
@@ -11,39 +13,48 @@ function getComputerChoice() {
     }
 }
 
-function getHumanChoice() {
-    let choice = prompt("Choose between rock, paper, and scissors");
-    let pick = choice.charAt(0).toUpperCase() + choice.slice(1).toLowerCase();
-    return pick;
+function getHumanChoice(event) {
+    const classes = event.currentTarget.classList;
+
+    if (classes.contains("rock")) return "Rock";
+    if (classes.contains("paper")) return "Paper";
+    if (classes.contains("scissor")) return "Scissor";
 }
 
-function playGame() {
-    let computerScore = 0;
-    let humanScore = 0;
+let computerScore = 0;
+let humanScore = 0;
 
     function playRound(humanChoice, computerChoice) {
+        const para = document.createElement("p");
         if ((humanChoice === "Rock" && computerChoice === "Scissor") || (humanChoice === "Paper" && computerChoice === "Rock") || (humanChoice === "Scissor" && computerChoice === "Paper")) {
-            console.log("You win! " + humanChoice + " beats " + computerChoice);
+            para.textContent = "You win! " + humanChoice + " beats " + computerChoice;
             humanScore++;
+            document.body.appendChild(para);
         }
         else if (humanChoice === computerChoice) {
-            console.log("Draw!");
+            para.textContent = "Draw!";
+            document.body.appendChild(para);
         }
         else {
-            console.log("You lose! " + computerChoice + " beats " + humanChoice);
+            para.textContent = "You lose! " + computerChoice + " beats " + humanChoice;
+            document.body.appendChild(para);
             computerScore++;
         }
+        updateScore();
     }
 
-    for(let i = 0; i < 5; i++) {
-        const humanSelection = getHumanChoice();
-        const computerSelection = getComputerChoice();
+    const score = document.createElement("div");
+    document.body.appendChild(score);
 
-        playRound(humanSelection, computerSelection);
-    }
-
-    console.log("Computer: " + computerScore);
-    console.log("You: " + humanScore);
+    function updateScore() {
+    score.textContent = "You: " + humanScore + " | Computer: " + computerScore;
 }
 
-playGame();
+
+buttons.forEach((button) => {
+    button.addEventListener("click", (event) => {
+        playRound(getHumanChoice(event), getComputerChoice());
+    });
+});
+
+updateScore();
